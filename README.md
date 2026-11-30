@@ -11,9 +11,19 @@
 
 각 Skill은 독립적으로 선택할 수 있습니다. 모든 작업에서 실행할 공통 절차를 요구하지 않습니다.
 
-## 이전 상태
+## 책임 경계
 
-이전 후보의 기준 원본은 [my-context@71c02ca](https://github.com/SEONGMINY/my-context/tree/71c02cab90ee1f1581965f5b0485c7582c71bef5/skills)입니다. Native 설치 및 실제 행동 검증 전에는 기존 MCP 제공을 제거하지 않으며, 기존 원본에 대한 동시 수정을 피합니다. 이 PR은 전환 후보이지 운영 전환 완료를 의미하지 않습니다.
+| 영역 | 관리 주체 |
+| --- | --- |
+| 제품 이해·문서 검토·요구사항 탐색·작업 조율 절차 | my-skills |
+| 개인 철학·판단 원칙·지식 조회 및 명시적 지식 관리 | my-context |
+| 경험 수집·개선 후보·평가·보고·승인된 개선 실행 | Loop Engineering |
+
+Native Skill은 현재 작업에 필요한 절차만 제공하며, 별도의 경험 수집·스케줄링·Eval·지식 등록 기능을 소유하지 않습니다. `extract-development-insights`와 `manage-dev-knowledge`는 이번 네 개 Skill의 이전 범위가 아닙니다. 인사이트 추출의 원본 기준은 my-context에 유지하고 Loop Engineering은 승인된 범위에서 해당 기준을 소비합니다. 개인 지식 수정은 명시적으로 승인된 관리 절차를 따릅니다.
+
+## 전환 조건
+
+이전 후보의 기준 원본은 [my-context@71c02ca](https://github.com/SEONGMINY/my-context/tree/71c02cab90ee1f1581965f5b0485c7582c71bef5/skills)입니다. Native 설치 및 실제 행동 검증 전에는 기존 MCP 제공을 제거하지 않으며, 기존 원본에 대한 동시 수정을 피합니다. 이 PR은 전환 후보이지 운영 전환 완료를 의미하지 않습니다. Native 검증이 완료되기 전에는 기존 my-context 원본을 권위 있는 원본으로 취급합니다. 검증 결과는 호스트별로 기록하며 CLI 성공을 Desktop 성공으로 간주하지 않습니다. 전환은 실제 발견·본문 및 첨부 로딩·행동 품질·권한 경계·중복 전달 회귀가 확인된 호스트부터 별도 승인으로 수행합니다. 실패 또는 NOT_RUN이면 기존 제공을 유지합니다.
 
 ## 설치 및 업데이트 (검증 예정)
 
